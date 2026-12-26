@@ -856,4 +856,5 @@ let PV=0;async function page(T,y,k,c){const me=++PV,S=slots(y);if(!S.length)retu
 function prime(T){if(!ILL[T.id]&&!T._no){const[,z]=cv(.02);T._pg=0;CT=T;T.slot(z,0,{k:'no'})}}
 /* くらべるの画面で見る1枚と、写真として保存する1枚 */
 async function cmp(T,l,c){const me=++PV;await fonts(T,'');prime(T);const q=await cmpLoad(l);if(me!==PV||!c)return false;const x=c.getContext('2d'),s=c.width/W;x.setTransform(s,0,0,s,0,0);drawCmp(x,T,q);return true}
-return{TH,oKey,oPh,make,thumbs,page,slots,info,cmp,jpg,get:()=>TH.find(t=>t.id===lget('gw-pdf'))||TH[0]}})();
+const where=(y,id)=>{const S=slots(y),Q=pages(S.filter(s=>!isA(s))),A=artPg(S),o=[];[...Q,...A].forEach((q,i)=>{if(q.some(s=>s.r===id))o.push(i+1)});return o};
+return{TH,where,oKey,oPh,make,thumbs,page,slots,info,cmp,jpg,get:()=>TH.find(t=>t.id===lget('gw-pdf'))||TH[0]}})();
