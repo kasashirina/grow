@@ -768,6 +768,9 @@ const OV={letter:[3,{y0:196,y:196,in:14,r:4,fr:(X,Y,w,h)=>ed(stamp(X,Y,w,h),'#FF
 const altSlot=(x,T,k,s)=>{const[n,o]=OV[T.id],q={...o,no:ILL[T.id]};T._pg%3===2?L1(x,T,k,s,as1(q)):n===3?L3(x,T,k,s,as3(q)):L2(x,T,k,s,as2(q))};
 NEW.push(...HAND);
 for(const t of NEW){t.cover=t.cv;t.coverP=t.cv}TH.unshift(...HAND,...NEW.slice(0,-HAND.length));
+/* モチーフごとのまとまり。えらぶ画面も、一覧も、この順番に並ぶ。ここに書いていないデザインは、うしろにつく */
+const GRP_=[['リボン','kin ribbon bow loop'],['ハート','post letter ramune heart blue ticket card'],['お花','tulip hanacurtain flower wavy plaid vstamp'],['くだもの','dotw ade lemon pine'],['スイーツ','cake takara yay spray gumi ice truck pops'],['ユニコーンと虹','unicorn merry uparty nami rainbow dream house'],['お城と遊園地','castle hanabi yuen chan'],['星と月','tsuki night stars pinkstar'],['海と夏','mermaid shell gurasan summer'],['クリスマス','tree neon orna light'],['小物とかたち','camera clip note osha garland maru shape puru']].map(([n,l])=>[n,l.split(' ')]);
+{const o=GRP_.flatMap(g=>g[1]),i=t=>{const k=o.indexOf(t.id);return k<0?999:k};TH.sort((a,b)=>i(a)-i(b));for(const t of TH)t.gn=(GRP_.find(g=>g[1].includes(t.id))||['そのほか'])[0]}
 for(const t of TH){t.ff=`"${t.fam[0]}"`;t.wt=t.wt||400;t.tt=function(x,s,X,Y,w,h,fs){const lat=/^[A-Z0-9 –]+$/.test(s)&&this.lat;return put(x,s,X,Y,w,h,fs,this.c1,{ff:lat||this.ff,wt:lat?400:this.wt,one:1,lh:1.12,mid:1})}}
 /* ---- 同じできごとの写真をまとめるページ ----
    2枚＝ひとつの枠に並べる / 3枚＝1枚を大きく、のこりは小さく / 4〜6枚＝そのできごとだけの1ページ */
@@ -887,4 +890,4 @@ function prime(T){if(!ILL[T.id]&&!T._no){const[,z]=cv(.02);T._pg=0;CT=T;T.slot(z
 /* くらべるの画面で見る1枚と、写真として保存する1枚 */
 async function cmp(T,l,c){const me=++PV;await fonts(T,'');prime(T);const q=await cmpLoad(l);if(me!==PV||!c)return false;const x=c.getContext('2d'),s=c.width/W;x.setTransform(s,0,0,s,0,0);drawCmp(x,T,q);return true}
 const where=(y,id)=>{const S=slots(y),Q=pages(S.filter(s=>!isA(s))),A=artPg(S),o=[];[...Q,...A].forEach((q,i)=>{if(q.some(s=>s.r===id))o.push(i+1)});return o};
-return{TH,where,oKey,oPh,make,thumbs,page,slots,info,cmp,jpg,get:()=>TH.find(t=>t.id===lget('gw-pdf'))||TH[0]}})();
+return{TH,where,oKey,oPh,make,thumbs,page,slots,info,cmp,jpg,get:()=>TH.find(t=>t.id===lget('gw-pdf'))||TH.find(t=>t.id==='yuen')}})();
