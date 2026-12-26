@@ -769,7 +769,7 @@ const gPg=T=>OV[T.id]?OV[T.id][0]===3?1:0:/S2\(/.test(T.slot)?1:0;
 const FHO=[(a,b,c,i)=>hst5(a,b,.33,c,0,2),(a,b,c)=>hht(a,b,.2,c),(a,b,c)=>rc(f(a-6),f(b-5),12,10,3,c),(a,b,c)=>hf(a,b,.2,c,c)];
 function film(x,T,l,X,Y,W,mx){const n=l.length,pd=16,gp=9,w=(W-2*pd-(n-1)*gp)/n,im=l[0].im,k=im?im.naturalHeight/im.naturalWidth:1.3,pw=l.some(s=>s.pw),h=Math.min(Math.max(w*1.02,Math.min(w*1.55,w*k)),mx-60-(pw?34:0)),H=h+60,m=Math.max(9,Math.round((W-44)/38)),fh=FHO[[...T.id].reduce((a,c)=>a+c.charCodeAt(0),0)%4],c=T.fc||past(T.c1,.8),hc=T.pn||'#FFFFFF';if(!x)return Y+H+(pw?38:0);
  pt(x,T,p(T.hand?hr(X,Y,W,H,14,5,1.500):Rr(X,Y,W,H,14),c)+rep(m,i=>{const a=X+22+(W-44)*(i+.5)/m;return fh(a,Y+16,hc,i)+fh(a,Y+H-16,hc,i)}),[Math.max(0,X-16),Math.max(0,Y-16),W+32,H+32]);
- l.forEach((s,i)=>{const a=X+pd+i*(w+gp);if(s.im)pic(x,s,f(a),f(Y+30),f(w),f(h),Rr(+f(a),+f(Y+30),+f(w),+f(h),8),.36);if(s.pw)put(x,s.pw,a-2,Y+H+8,w+4,30,12.5,T.ink,{ff:BF,wt:500,lh:1.3,min:9.5})});return Y+H+(pw?38:0)}
+ l.forEach((s,i)=>{const a=X+pd+i*(w+gp);if(s.im)pic(x,s,f(a),f(Y+30),f(w),f(h),Rr(+f(a),+f(Y+30),+f(w),+f(h),8),.36);if(s.pw)put(x,s.pw,a-2,Y+H+8,w+4,30,12.5,gOpt(T,0).ct||T.ink,{ff:BF,wt:500,lh:1.3,min:9.5})});return Y+H+(pw?38:0)}
 function drawG(x,T,q){const O=k=>gOpt(T,k),o0=O(0),w=o0.w||212,st=o0.st||242,g=o0.g||284,cy=o0.cy??10,ch=o0.ch||104,Y0=o0.y0||200,Y1=o0.y1||644,XL=397-st-w/2,WT=2*st+w,FH=g+cy+ch,
   cap2=(s,X,Y,W,H,z,al='center')=>cap(x,T,s,X,Y,W,H,{al,sp:1,fd:14.5*z,ft:18*z,fn:12.5*z,cd:o0.cd||T.c1,ct:o0.ct||T.ink}),
   card=(X,Y,W,H)=>{if(o0.card)pt(x,T,p(hr(X-11,Y-11,W+22,H+22,18,13,3),o0.card),[Math.max(0,X-20),Math.max(0,Y-20),W+44,H+44])},
